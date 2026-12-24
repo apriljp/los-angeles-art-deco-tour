@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Los Angeles Art Deco Tour</title>
 <link rel="source" href="https://github.com/apriljp/los-angeles-art-deco-tour">
-<link id="viewer-preload" fetchpriority="high" rel="preload" as="script" href="viewer.js?v=speed7">
+<link id="viewer-preload" fetchpriority="high" rel="preload" as="script" href="viewer.js?v=speed8">
 <script>
 {
  const tasks=new Map()
  function asset(key,priority='high'){
   if(!tasks.has(key)){
    const script=document.createElement('script')
-   script.src=key+'.js?v=speed7'
+   script.src=key+'.js?v='+(['flags','canyon'].includes(key)?'speed8':'speed7')
    script.fetchPriority=priority
    const promise=new Promise(resolve=>{
     script.onload=()=>resolve(true)
@@ -33,11 +33,13 @@
   return roads
  }
  window.tourHills={}
- window.loadHills=(id,priority)=>asset(id===1?'griffith':'hills',priority)
+ window.loadHills=(id,priority)=>asset(id===1?'griffith':'canyon',priority)
+ window.loadFlags=(priority)=>asset('flags',priority)
  window.warmHills=()=>{
   if(!navigator.connection?.saveData){
    window.loadHills(1,'low')
    window.loadHills(19,'low')
+   window.loadFlags('low')
   }
  }
  const target=Number(location.hash.match(/building-(\d+)/)?.[1])
@@ -53,6 +55,77 @@
   if(ok)document.querySelectorAll('img[data-card]').forEach(img=>img.src=window.tourCards[img.dataset.card])
   return ok
  })
+ window.streetParcels=(function decode(alphabet, data, isVector) {
+  const codes = new Uint8Array(128)
+  for (let i=0; i<alphabet.length; i++) codes[alphabet.charCodeAt(i)] = i
+  function reader(text) {
+    let i = 0
+    return () => {
+      let digit = codes[text.charCodeAt(i++)]
+      if (digit < 48) return digit
+      let n = digit, shift = 5
+      do {
+        digit = codes[text.charCodeAt(i++)]
+        n += digit << shift
+        shift += 5
+      } while (digit >= 48)
+      return n
+    }
+  }
+  const signed = n => (n >>> 1) ^ -(n & 1)
+  function lines([counts, origins, steps], start) {
+    const size = reader(counts), first = reader(origins), next = reader(steps)
+    const scale = start === 1 ? 10 : 1
+    let prevX = 0, prevY = 0
+    return () => {
+      const end = start + (size()+1)*2
+      const row = new Array(start ? end : end+2)
+      let x = prevX + signed(first()), y = prevY + signed(first())
+      if (start !== 3) { prevX = x; prevY = y }
+      row[start] = x/scale
+      row[start+1] = y/scale
+      for (let j=start+2; j<end; j+=2) {
+        x += signed(next())
+        y += signed(next())
+        row[j] = x/scale
+        row[j+1] = y/scale
+      }
+      if (!start) { row[end] = row[0]; row[end+1] = row[1] }
+      return row
+    }
+  }
+  if (!isVector) {
+    const out = new Array(data[0]), height = reader(data[1]), shape = lines(data[2], 1)
+    for (let i=0; i<out.length; i++) {
+      const row = shape()
+      row[0] = height()/10
+      out[i] = row
+    }
+    return out
+  }
+  function areas([count, headers, paths]) {
+    const out = new Array(count), header = reader(headers), ring = lines(paths, 0)
+    for (let i=0; i<count; i++) {
+      const area = header(), n = header(), row = new Array(n+1)
+      row[0] = area
+      for (let j=1; j<=n; j++) row[j] = ring()
+      out[i] = row
+    }
+    return out
+  }
+  const [count, names, refs, kinds, lengths, paths] = data[2]
+  const roads = new Array(count), ref = reader(refs), kind = reader(kinds), delta = reader(lengths), line = lines(paths, 3)
+  let unseen = 0, length = 0
+  for (let i=0; i<count; i++) {
+    const row = line(), id = ref()
+    row[0] = kind()
+    row[1] = names[id ? id-1 : unseen++]
+    row[2] = length += signed(delta())
+    roads[i] = row
+  }
+  return { parks: areas(data[0]), water: areas(data[1]), roads }
+})("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_!#$%&()*+,./:;=?@[]^",[241,"u-Ao-I?B/AxA1B9D)C%A-A:A-A:A;B)AzBzBzB!Fi,A/A-A%B1C:Bi*A3Bs4Ful6M)BzB0FzBX-X#L;Av2MxAm0A/l6D+Q5C4M%O+O4C&I;H(O?N?T,NwN_G-GxI.O1C#O?O_A)M,Q$R,D&O4LwP1M*H-A?A(B1P4J3Q:O6H3Q2I5O=BxB$G1Q#A?EzI#G=EzO_h,G*D0J$Q5B_C%AxJ2B=r-(A;s/I/LyA_5A3A/BxG;N2A1Z&f2u6G0J-O7Qv3a7_B4P,Jzl,D:O.J_P,I1N3u$NyP$Z3V!C1Z?S5Pl+yB/i.W.Cy6A1W/I3F6V$Y?ExP4A.p1A#Q&L%NxP+GV(D$G5E%M?O)Cq?B/C3DqzC9B(B?PxE9N/E$E.B4B)B7BwCwH6B7B)B-ByCxA+H0B)D:Ao+As8D=Kr%Q*A/O/B2C;WzDzB!A9Q9d5N_QH!FwD.E*VI0QzN8J?H6A_D?A",["HDDQJFDHLFIDDDDEDFEGLDDFDDDFEIDKLKDjEDPGYrXKDqMDDHDGDGDDFDEIEDJFDDDDJDDDFDHDDCDDFDDDFDDIDENDDDEDDDHJEDHFGFDDEDDEDSDDFFLFDDEDDDKFHhDCDPGNJdHVDHLEJPDHJDQIDLFUDDPDLIVaJJIDLNJDMGRNXObFDHEHDDFHGDQWLFJHDD8AFFDDSDDFFDFMFKfDHNDMVJREDhRMHGDJNUIHLDQJDF","4,(C_+7AwB=$D-j51B(i1i&xA5Czpw;A6e,Dzh56B5&;B--8V,3Aw9A.J6Z4Z%wA?a:Vyb/h!RA_6Bzsy0A&zB=k?l;3A-u;P3.A!Q.b;pyn+?A#c5*A4P+%B8D7k1Uzb:V2#A#h;%Bwb8*A3bN?c&0=C*=0U)B-9B(Cx)C2N=zA;_B6!A21B/4B,%A:_Ay&A.n9*C*#A=(C%E,r/p!yB$Dx8By/Az9B/.B6+D!?F#0D1!H:8Cy8C;%D#m?8wB4+Xwq6u/H;xA90AyxA-L6d-2I9e/.G=yF(0B,V48I(=C7Zxo.v&N37H:3E0;Dx!F10Ey?IzI!m$0Gz3J:t0K%zI85Ki1*B?T/-C=9I7/A?xI+yB=?G7)Dy6A9Lx9G4G*0A8_J1O8s!,H90I;&G3s19A-8D44A*&E11A:2E8#H34E?8H./E.wA9.EIw+I0%H_yJ51J:&E-Y(?Cyp.*D_e$,Bwj1=G8Ex&B4_E$(A/:E*h2-F0m0B?b36G+O-j=xJxzB(zD2=H94E_D!2A%7F,V2(A/u5/E0_J$(I/&H;P(yA#1G86I.kQ6+E?xI.f.D5(G$_K?(A%0B+3H54P;zA0W$X5k:9L*1D4S.+A(*Q.?A$d=3C-7E80A2V9p!2A2b7qwFx-G(/D&.W56D%2U!wG:2A%)A8&D6=C-xGx,F11P6&C!$F+=A%#BwA=?R12H79T)!C9M6_B62U;7E13W63E=wZ7.Hz+Y=1K!1W59G,7M$xJy_F/(K9zS$:D2.F0Fw=A69Bx?E_M2$S9_L&=C_Xx;Fw;Bw&D)yA96T:&D2+E6/E36J,9E)5C%g-czU/4D=;F26E3zG9,BxL$yP9zC(+R&5W86A5?I.2Fz8Czc;X0S;i:8Mx9D!MxxC!wB/R*60Dx1&B.Rx9D*KyxD#et5V#Q$=Bxlx?B%B0?B?ZzZ42B(R*R,q;+B%O06D?yn83wB+FP0A;J_L+%A8Vc?J15A0A,Ux6AK8xA)O-6I-p_=J5k)S6(B+1B1G**C3P-azs2$B7e#wA04A-Q?sw;H41A;YwU?+F7!B?H1C#7A*G-g-?A0wAg,#A1$A&2I#A!T0-A!;5F68?A)v6X6C46A&9A?q,l_K5/A#aD$Wx/9D3=;A.g7q:*A.%D-*A?n*#B#$B,#A&6B+!A1!D*Jw.D#%A5wB&9A_f?I6(Ax,A#I0;D/%B6$iYx.A4&B=u$c)i?m/=C,E=5A/Rc:#B)Lz4C_u*f-gw2A(m.q34-B1)A1d%UwM78A","lU#D1I8G_C?C1H$I%D!G=N%O)GwN?s&H6B?Myt%D3I.C*A!B$D6X.vxG!C5B/DzAR/P&HxG%M$J5E9T1m&C%A#B5EwAZ9A5CwJ?D+G0OqV8B=D_P%f;awN3I;QyyA3YwB0DwAXr1BuZ6O.c?KyF_F*L.O?G2D!H3C-A_L=p_Cn-L,p0a%M-M0Y%N&GxF_K0Bt;CzG1N!GE1U6ZCA&A)DJB0D*DAB.G0AAA+CvAA0B*Ao,QAgJAxX2SE(FHZ7AAxK0GAC?D3CAB?B)CC2RCByW1RDE?V:HAByWxFAC7NyFA;HAC*VwIEA6E7YDA%H6VEG0VxGACzVE%V=CAC4A.CAA:T*SHA%J.QAB$Jv?GE;L-VGD2IsAS.KA7W-afA8Q?AAA0E/HAC7C,AATyD*EVAwAC#DyICA0DBwW?HAExW1TB:FHGxQyIC&B&BE9U4DAD6VDyW?HBCxWE?VyICDwWQxK-ABAh6EkcwKC0C7RDC#B9AAC7N4DAA?BxBAA3C$FAKjB+VA$B9EAA#BZu/D7B!B3E2E2ARi$A!A&I+D7A0C*E(AOb,W1L0C_FtX6A;BuY2C_F.B4A6A?B0K&E5A=B:H-D1J)S;A=A&AzA&J8Eh!A9I(D%G=F,C,A0H3G8KzV8C/F+B4A7C:FQj=U2K(I:R4I)Dn=AwAaUp:n0U*Twn_Q/H7C+A;E/B4B,D3N1G.C*G3FxC6G%N;C*A5G)NzV1K0I;Q1F;B)C9G?P%Hn+A3FxCu1B=AqaxA6U:Je1A*T/Ko;A)TwL:I(P9N7G$J(T4M+FS-AzC$F#DxB0C#F&H/PyS+I6A/B6V-K5A=ByAY1C!FyAc7A=BxAZzC!F9b(Nt2B(I*Du5B-E&A8L2G_B0E?B5AczA*N9G9C0G2Ac?T0nwAaTovXv-B5Bv)A(CqW0G*M1AbSj0Ac6A;BdP$A*BjT+A*Cel2AawE1J1AZ$D5I8X-Lh$A-X-L_R4i!AgzE2JzAV*I.R5JzEWr(d?OX0A5C_AXsxD;AY_A;E9BYt_K/E1A&B#I,DyA7B7Ad$E,J#F1CXu*F7C)N%b#O?G)C7G$OyH0D3H.MwGyF1L#C(AwB7D!C$AYr2F=B7ByFwV0K0B#DyAY$3A8c3V:p(N*F5D$H0I-Dt6B2Aa#A-C(W1Kh!A5E_BUh%UzKW1AxAb$A9CwAYg3A3Bt$A7CxC5A.D*GyC6BVs!B0Atvm(A.B6At2BwS+I/B:E9c;N)C_G2P)H3B6DzP%H5K%E,B$E8K+E/I4S3K%E5AML5A_CX_B%CxJ,De7A7M_FnyB*C%A2A(B+E8B!BB0BxA!AxCD(B*A,B*C,A_B:AzD;A+T?m6DwBXs4Aeo;A4O)G4D*H%BzA8B;DwAYczA#Aho,A4M+F+F/L+H4D7A=B)L8F)K8D#AwD4AazE2J_K?DV*Aq;A%Bt.C5F_Ad.A?A&CA=H9Q2C-A;H-Q-P0HxB!D9PzH!X0S9c-l5X?R+J5NN9B!C%D6BJ/E+GxS(NwF*G%L8P/A5At8A(P,L4M#Q=R)N+G=E#A4B/G;EN?A7D5C6D%E:V$QXgzOzA)W0R*M0R,W3R?E)H7VxQ6F5H=K5O!C+B,G)Hkc?C!E9F+H?W3R:F;H;V%QyC(E2AR0W!Q.W4R#J:M/W1R:A*BZTsC&DzFZP6Q8LzMyQwG)E;X5R!V4Q_e+n_V5Q*W3R+M/Q1X,R.S5Z8wA0lzK2Nmg5C4Dld)OzT)U+PzNyReWxA$A_E.F5V3Q4E/F(U7P8E?F!U-PxD6E7L9I4D5E;W(R!M;Q2X.R7J.M9J3H+CzEXT.F5G0E.CXe2B)AYf*wA5jwNxRywAyk_U5P.T;ZwU$P(B$B(U,PyB/B(KwO*M_Jfk*C/B-L1PzW;Q4FzH:V+Q&U:P7E:FaY3F4F7U%P!I(JdX1L9I$G;I4L8IzN-R%XxS6N;Q?I%G0O0A,E)GxX9R:E(GwH(K=V2Q/H&K?H#F8E9EkawF,G=F6E7B6C?V,Q-BzCwP4L;E)G;O3LyV0QzD$EzV1Q&F#H)U+P1DyGZTzA&A!F4E_K=N(F1E6F_H4W=Q7FwH-D/EwK!H+B*CxK7HoxA$HyAwJ&G#DwFwG)E?L:PzG_E;u5k8F%H2v!k,C8F$AxB?A9A)K1O0B8Aen;A_AcnyT6O%A2B4B)A%L6P3B%Ahs0d$W7L0P7d5W%V*Q4BxC=V:Q(D8F#B;A&D1FO/BwFxE+V&Q1F6HzW_Q:Q?Y:W8R3A)A*D_C4A*A2E(F+V.QzE&F=F2E/E)G=O4L5M2Q?u(j-M7QyX-RyB*BI5C0Cn-B3C2G-EXq=ByC&J=G#F)HwAp9M&Q#E9D8L,O8W0RxP+U;W9R_L2P?C,Bt-A/N#K.O*TwO&K7A=A=O9U+V+Q?C4EWU#L$N:CzE:OyL*C=D4Au.C5D*C:DyV:P#F8H;U/P:A#BXT8W2R;L8P3W5R;M)Q7W1R&M%QwX$R9G:G#WxSwAH7B-CxU5P-B5C,j2u5IzG.j3uK.A*I4L_U(P!J#M3C6DzX_R6C3D2K$HZk)G:Ecj4V-Q/B=C4B)A%J8Nzs#i4A*A5Ar+B(C:A-At*CyDM?A9A&B%C8AwA0X!R(I&L7X,R=W+RzLwP1X*R?V,Q2o#zA!O&Jg.A6F:D-B3ChZcjwC2B5C8Doi7J6Mrj*D2F/s(j-D*Eqkcl-T.O$T#Z0X&R(E3DyA#A)C+Bkv-A0A!DxFwN.J_D=E;E6I7X,R)F,HyL_O8X.R_M$R9Y5T*D=F5K_I)D3F(A8B5E/C+A9B-L;O!SyO5LwP8X.Rcchq8AyAlwA+J6H.A_B!JyH_M-Q(wA(l5F6H%W5R+A7B%X?RyD7E,TxPmpvj!B5C,A5A$X(e2X+R*V#Q3A&A#E7D6K3N;A9A0A/A)BqwDxE5A,A=E3D!K6I8A(A=J6HzA.A.K:HzD-E$E8Dfo-G.EyExG-AwA#D.E&E6D&D/E.B0B6A*A:J!H?a8i,h9au5A*BxBqxA#C,B=N6K3M0Q/N9K)D%G:D:OyU1a.Z.T*T2a;Y8gv1G/FF,G1D_B_C5B;H_ALR/A)B#Ag0AczE=D$C:J?M.B1A:A%D&S0O6L?O6AKyb+U?k0wA/wA;l-H$F3T4Z/V#Qbi%D9Cgn%G/EwL,PwH2F*F=H!N4K2M3QyD0C7V6Z%A5A%B&C#L#I4A1C_B,A&V%c$P:Lbm.D$C9F6H?Ce5C3BxG:H-A8ASwC#C4E(JxGAr;Q;N+U3b_C%B.b%k.H)F_H2K+OyLn0A:E!Ddo-B+A_H2Kqg1B=B%D#C*A8B4B&AzBwC1B(A:Z%h:wA&l?F=H5B%Ado+A4A1RwW%FxEp2AxDzC1M4Q_N3K+F;H?G1F8P,T&N8Kh2A-FwEwF7G4F:Db6C.D$E,B)C7AzAgn7E5DpyA0E6D_VzQ)L7P4V2Q.K*OeYq3A.V&Qn2AYW5L&O:K=H$Cl.J2HC!B8NwJYf&A2A_A0B6A4A*L:P3s%hJxAwC1B8G$E%B)CTVwf3o)a4U*H-K/E9D3D&E6C)B9M8Q_X/R/W1R4ExH0B!AlwAwB$AqzA8C$Bf6A$AyAmxA-D4CtwA2B-Aov$E2D:t0j;R+X1u3j$Z$T31A0(A3H5F9A=A?H;F8A;A3H1F/L&P;F3E8BxC/Y?S)V5cwd2W;FyIzC5B*D4F+A9BwM=I*A-B8B)AwD3E)E-D;C0E)F2EyD5E6H-FzN2S;Ao5A$CzBM9B3C1D8G(Q*Mbm_BxB=H5K-G)E#B-C0I=F$B7C&D-C5I6K/KzHyCxD-B)AxC0D/JwN;D#Cc7C0ARS8A8E3DzARg1AwAR6ASh2A.g;C&I.G,NwS,P+AxS(N&B=B!P6KS-C_G!H;A4D%BM%A)B9C/AnyA4C.B%FyI7BO*K?H+K7O;F5EJ5B+C#CHn.C#C6B*D/e$CwF;G=P%AyW6Q_Q&V,V_Q/V:c2F&D3M-Q1P3LyG7I7C9B)B(C?F1E(B)C9C#B;F0I3O#K+N9S4E:D&U7b+V&Q9J-M9V7Q%G6J3F#DD;AzD;Bu7AyD=Bgpqg$A1B%AxA0B?B?A&B4EyD=A#B-E4D%HwKvK1P(L-I?KmzA8C-Bt-A&J+GmzA0C0Bp4A4E.C1H+K(F,Dp2A3B%Acj/N#Io3A3F%Du9AiY$B_EcUyC5D=l!eWb$G:E(Y-f5ExD$AxB5E?C#A0B9E1D4G3J.F2G6AxCdVyE_FaU$BxB(C,Bbi#O;K_F(F3A2CcU*D2F&A2A7C-D/L;I4B?B#G+o+H+F_M6QJ+A(X3SyB,BxF%D=fzp2N6JqPe2B(B&C3DxAHrpU%A,C9IzG!k0c#wAy_A_kxc0R/V1Ap&A3B+J?M0AoC=G/EaO9IJyb#Ed9D=AxPWA#e&KAA&B=A9A4Ekm/A4DB&LGC4DmAfw_AzLJI;YX!B9BAR_BA?J$CAMxVjCHwL/JEC8B&CDCyH%CCC&B;KiH9aR?W&PDI:W-GEE)SeAB=C5EiN+K7Gf(TaA7F/AhA7b4bG-TDA8F5JAAwE9HAhhAg2FQKwV*BEC4A;ITE(I#A%A5DA#A&AO&I_ECAyA_AAB,A?DLL3V.dCM:KyADC2HeAE0NjaiAC+E,bI*FoJ1owBA,PUA2A_HKB/A/JEF%P3BAB(F)DBfxHfAAxC$AAB*O-HBA7E$MHAs2CAK0f.HEeoA:T9EAA0B-AAu:Gl8D7B&BS2B)AUAyD%ACC4C1PCY(g6UD8QiA/AlAezX2AAA3C:EBA=A2DAA)F$AAC.Q#CAA!A.PFA6O(AAA4A7WDA#B5DAAqzQSA3DzBAE,J4DoL6J1DBA1C#IWC;FA.J3CCD/JwCAkqyOZA-I%OXAk_CA/LDB7V)LAA*FA(RyDEC9A$CEB8AwDGC6R.BAC+J/BC2SAO8I%SB4QBc)FdAA=AzQCC:C7DIA7B/IsB;G&MGC&DC2d9SPA7A9BAn7a6OlB9I-SFE)I:DxS6DxBE7B:DGB0B.og!A=A*E$S/GJBu/A1A*EFK%G#TPxB$B9A&E,B2I/DHAe9BhAwA9AAAv;BBB2A7CBG,AtPyAzDuQ=B(InLS5AoK2A%DwaQ?F0V!B1I$lqG6A6BF8A$B5I4c?AW;F=U?sh8A/H4O7t2CB=VBA$BoACyV1XZ4DA=AyA4EAAv4AAAwA0EdA0I5SIB*c.JBG8d9BNxA2B#BDrzBD7I:NDE.HA/P$GGA.P&u0AH4G,B8JzJ%C1MFAh1DDAj1C:A7AwF!U!F?C-L_T,Fd7A7Aqau_B.De-A$BiKl8I+BJo2AUOzA8G:A(C)L%P%D%D(B,A-AiK9BwEg$A!BcQp6I.BHkyAQSv6G:A#C&L9S_EIh5Bd7AeYq_B+HjPNsg4A+BEAl4LVBwA$ACM$L7fd5A*AK5E0X/,AwBX+DUN2H*MAB;GwIaA/G+MDA=H5DAA5A&QECyI(QG;JJA(R=JK7YGE5CgAA9BhAi#BjAE#BeAd(CgCC3AlBEzC!PmP_A6BxA:EiB/B!EBA=BA=n5SBA;n8F.A#C8K9F/Ai*EiM%Q;H4A5S6I-C8A,B:N!GxET$A(W2EQ(BpYv1AZ)B/E2D4Byu=WzDyH#E+BNp3Bg?Q7J9BD;L*F,B7EuXj_Ba(E0K2FxC8F;F%CZwA#D1B2JzT4J$EL.H5B+D.Am%B&DxC%BVivbX0A(A+C+U4KwBW$AzB.G.Cb2A4A)B4W8K(D$ImS#A8CjT%D-I8D4BxA)B/D1B#g8!Ax4A5c6G*N9BxA.Q/hxBn6A?BwBo2C#F*F3C&H1QxC5A+A/C(E(B.F#MyEAb4RzDA!AAGyU*UkAd5ECB3V-YH*0ASH;g$MJff8B_AcqyRFar6B-AVi2ILM-d+EA#1AIDzV$1AJD%I&DBD,Q8CBG:B$MFB_B6DBM.W1AUB2A%ByA7CTA)Q3HRA%S.DX-F6ACxB4ACAv=JIA6AwC3A.AcY0B?A2AEs:DAB!O/UW7A7AC(ND$%A(GB(B5D7A%G!BxM#JZ1A%I;AKD1eA9BzBAH(b4BBA(A_AAA,A+lHI4g9BAAuwBZAyA3VcA&A(AAB%AC4RD?B(JAB(N#GEDxK&GBF*dzABW9C!A?A-C1AoAA=A=uZ)A$AC8O/GEB,BzXCC:A)UJAwCyBAE+QxBAA=A1GCB?A,ICA+B(CCA*B#DAZ$AA_B,CEB%NrAE8N&sEAr7JJA;A3AAW5U4XCL0X*IAAk!IAA4W(zABD6AnAH5A?BA*E2A7C)BE&B;B-GT0K&C-JCyKzTCF?zAwRBBzF+KBI2l%AAT$D*ZFL3owYHAvU:!A3RCxAre7A#FBI(9A=aHC0P,aGO)Z5joK1c8LDD%L/LVB;KwdHQ-azGZB#R4aDF4Y7GAA:B(AAX/B_AAA#ApAqxD#FAwVECl8G6AC$DiSf.Bkah2BeQd+Fimt-Bc8A/A:Arj/DaK0F%MEAzF9GDR*9A-Tc6G4Ch6YkCCwZ!AAA2EP78A-eDU-8AtAA7CxCCD4CFxR$eJI6R*AAA+B)ABMwd*PGB%AvAF1eI!b/XBC5aW)g_JAI5AxAAA2A5EAA-A5CAA5A(AAC,R4KAqgC(M-EEC5A(F4T(FYAtvAB=A7TTwC1J)SU-C#KE_c.wABL)dZ&C*GCj/FwMIC8B"]],false);
+
  window.activeBlocks=[]
  let all
  window.loadBlocks=()=>{
@@ -69,18 +142,18 @@
  // Start local surroundings as soon as the renderer is downloaded. The
  // script can compile, start its worker and build the site in parallel.
  window.startRegion=()=>{
-  if(target===19)return window.loadHills(target)
+  if(target===19){window.loadHills(target);window.loadFlags();return}
   if(!area)return
   window.nearBlocks??=asset('area-'+area[0]).then(ok=>{
    if(!ok)return window.loadBlocks()
-   if(!window.fullBlocks)window.activeBlocks.push(...window.tour_local)
+   if(!window.fullBlocks)window.activeBlocks.splice(0,window.activeBlocks.length,...window.tour_local)
    window.tour_local=null
    return true
   })
  }
  if(target===1)window.loadHills(1)
  if(area||target===19)document.getElementById('viewer-preload').addEventListener('load',window.startRegion,{once:true})
- else window.loadBlocks()
+ else document.getElementById('viewer-preload').addEventListener('load',window.loadBlocks,{once:true})
  if(!(target>=1&&target<=20)){
   window.loadCards().then(ok=>{
    if(!ok||/map-(dt|sp)/.test(location.hash))window.loadTourRoads()
@@ -385,7 +458,7 @@ body.wide:not(.clean) #film{left:341px}
 <script>
 try {document.getElementById('gl').getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'})}catch{}
 </script>
-<script defer src="viewer.js?v=speed7"></script>
+<script defer src="viewer.js?v=speed8"></script>
 <!--
 
 The MIT License
