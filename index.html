@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Los Angeles Art Deco Tour</title>
 <link rel="source" href="https://github.com/apriljp/los-angeles-art-deco-tour">
-<link id="viewer-preload" fetchpriority="high" rel="preload" as="script" href="viewer.js?v=touch9">
+<link id="viewer-preload" fetchpriority="high" rel="preload" as="script" href="viewer.js?v=quick10">
 <script>
 {
  const tasks=new Map()
  function asset(key,priority='high'){
   if(!tasks.has(key)){
    const script=document.createElement('script')
-   script.src=key+'.js?v='+(['flags','canyon'].includes(key)?'speed8':'speed7')
+   script.src=key+'.js?v='+(['foothills','neighborhoods'].includes(key)?'quick10':['flags','canyon'].includes(key)?'speed8':'speed7')
    script.fetchPriority=priority
    const promise=new Promise(resolve=>{
     script.onload=()=>resolve(true)
@@ -55,6 +55,77 @@
   if(ok)document.querySelectorAll('img[data-card]').forEach(img=>img.src=window.tourCards[img.dataset.card])
   return ok
  })
+ window.lincolnParcels=(function decode(alphabet, data, isVector) {
+  const codes = new Uint8Array(128)
+  for (let i=0; i<alphabet.length; i++) codes[alphabet.charCodeAt(i)] = i
+  function reader(text) {
+    let i = 0
+    return () => {
+      let digit = codes[text.charCodeAt(i++)]
+      if (digit < 48) return digit
+      let n = digit, shift = 5
+      do {
+        digit = codes[text.charCodeAt(i++)]
+        n += digit << shift
+        shift += 5
+      } while (digit >= 48)
+      return n
+    }
+  }
+  const signed = n => (n >>> 1) ^ -(n & 1)
+  function lines([counts, origins, steps], start) {
+    const size = reader(counts), first = reader(origins), next = reader(steps)
+    const scale = start === 1 ? 10 : 1
+    let prevX = 0, prevY = 0
+    return () => {
+      const end = start + (size()+1)*2
+      const row = new Array(start ? end : end+2)
+      let x = prevX + signed(first()), y = prevY + signed(first())
+      if (start !== 3) { prevX = x; prevY = y }
+      row[start] = x/scale
+      row[start+1] = y/scale
+      for (let j=start+2; j<end; j+=2) {
+        x += signed(next())
+        y += signed(next())
+        row[j] = x/scale
+        row[j+1] = y/scale
+      }
+      if (!start) { row[end] = row[0]; row[end+1] = row[1] }
+      return row
+    }
+  }
+  if (!isVector) {
+    const out = new Array(data[0]), height = reader(data[1]), shape = lines(data[2], 1)
+    for (let i=0; i<out.length; i++) {
+      const row = shape()
+      row[0] = height()/10
+      out[i] = row
+    }
+    return out
+  }
+  function areas([count, headers, paths]) {
+    const out = new Array(count), header = reader(headers), ring = lines(paths, 0)
+    for (let i=0; i<count; i++) {
+      const area = header(), n = header(), row = new Array(n+1)
+      row[0] = area
+      for (let j=1; j<=n; j++) row[j] = ring()
+      out[i] = row
+    }
+    return out
+  }
+  const [count, names, refs, kinds, lengths, paths] = data[2]
+  const roads = new Array(count), ref = reader(refs), kind = reader(kinds), delta = reader(lengths), line = lines(paths, 3)
+  let unseen = 0, length = 0
+  for (let i=0; i<count; i++) {
+    const row = line(), id = ref()
+    row[0] = kind()
+    row[1] = names[id ? id-1 : unseen++]
+    row[2] = length += signed(delta())
+    roads[i] = row
+  }
+  return { parks: areas(data[0]), water: areas(data[1]), roads }
+})("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_!#$%&()*+,./:;=?@[]^",[210,"xA_B?AuwA2BwA7AZ2B!Ak8A$A-ApyA;C9B$A?A-Ai6B3Bi=As#Ap#AxBxB(A4Cu2D)Bj(A,A)A5Ack)A/AwB!A.A,A&A1A3B-A(B7CxB*A&B$A8A9B7B0Ao-B_A-A:AlyBzB&C/A9B)A*A4A-Iu4BzB4B0B:A0B0A(AwA=A?A0BzA#A_A%Aj6A(A(B6B?Eu4C1AxB0B$Aq8A6A3Aus(A1A_A5B2AuyA3JzA3AzB)A6B&Cj5C)A%A7A_A.A-C9A%A*A?Ap#A2Ao0Av/A5A8A$A!D&D/A3ByB9BwAs_A1A4B+A4B-A1B7A7A,AyB%B?B7A0Ap8A7A%DxB3AzBv&C%A/A2A9AxA$AxA$C/A5A(BozBxBxB7B8A0A4B1Bov$Amp4An",["DHJHDDFDDFDDDDDFDFFGDDDDDDHDFDDDGFDDKDDDFDDEDDRDDDFHFDDDNEDDHDDDDDFDDFDDDDEQDLDQDDFDGHDDDHFDDIDHFDEDDDUDYFIDDDHDEDDHWHDDMDDDDDDDDDjDHJGDNHDFTDDDDFDDDJDssFDEHDDDDPEDHDDDDCDJDDDDLeEFDFDHFEDDDDDDDLDDDDDDDRHFDDGDHD","28$C333A+0Ey;By#B_/H3.D)r&zG+5G*5Q2yD:/P9V*_P%M!*L;nwwAzwI*!C&*F7#Jwv$1M?wA;3My9A&l..A!yO16E)&A2:B)Q4/B9(B,$Lz1O6,I6G:0A.-H9yRw$H)!Qz&Q&Y00O(_FxwO$(D:-Lx%D9+M&(C8K:O&(Jg$8F#4C14R2?C!1O+P#*A;!E+$Cw3E7I(&E54I/?A#-F!)G&yP15E,7C$wF:+Dz%D%T+:B1PzB/Q3!D;zO01G*V?wC$*R((G?:J.3E$!J+.Ax(R3X83R5t?_C-9E/xM3L-S1W-#Hz5E?+I&#F2/M9X&t*zL.)A+$Gx8Q6b-/J6T!:F35N3+C2_P/4N)o8%O,8G5xD;xA5/I8.Gxl;4B)&N$E52N2b#E6%A02H&4Az)G%?A::Q(Tx8R)X00L1=N/%K26P8_I3_N2!B.+A3/B4_A!:E0xC!U=5FzF)K*7P54C6%G.*A0-E;.D#-E+-D!5CzA5W9-J&=F+_H%6F5=B88D0q2/A+3D#%R13A25O/H=Jx1C6J9R.b=;A?zQ8zE)!Q#/H;;P6;G:R?Nw$K(xK?-L!zK43T,0M,1H$N==A0)L9+Hx?E-!F3*G:%D6yJ9i73C*1A!5H%7A9wG5m+!F5?G,-L$0F76E&1Cw5C89B6yG+&A.B1T9_I*#D$;P&xA;#F)O?_A1N,zF$zA=3Gq/zC7!B..H7?Ly6A=/M!B&5A7:B6xD3+P3wT$xS+(L_Y!0B*+Fz2N:_IzJ=Q69Qx)I#&R$%E8U&?A5A2f69N9&J)*Bw$G;0B9B=2B;&N?8Aw5J%-O07G+5P($D%%J3+A!/K#$J*3B2)I,m/,DwyD18D#DywA7$R&)KzJ2.B2n+DwwM,U:K:zA!_C#$P#X!5K9-D49A.N,_A;xL$,DxM30B*Z1/A.B6/C4-RA%v14D,D%I12I1P&,H23A7_D;wF:5E!xB9Xwc/)E/3E.yG);F52C%=H:2DwP/L6$I%=A/(B1*Ow$D00P-F_b.n,%C3B1lz&F%#J$(Fw0I/xP=/A!(H,L0*C25C;;A,L:yFy0A(+K7=M+9L27L;#G,%B+.D._D_1I(:O4_G4.N,?B9zO4%F$yR7)P,1A42K0qw9D#wG5xJy%F4/F%0C*.K/(A04Ny&E56F,)Q.1E+-Q7n02B59O","8B$G*Bk_B9G!C#A:BwFxUwKZrzAe;K?U=S*H_M:FxA7B;B2A3E7J=B7A#BxE/B2A9B;D6N9MlU#D1I8G_C?C1H$I%D!G=N%O)G?F/M2O*G0G:M-H_B8A2E_H!B$B6E-I!R*E1K*H6D5F%L)AyF*Bi(AxF!Ah-DwI7Ai5V!K?A9D1Ac5E#J!WxM=A2D_DyB,B%C/CslzC:Ct)L:X#D0BzM(X_A%E-E#A$A)E4I3Bc:E?HwC_B9E!FxC.C:F*D4Bd3A%E$B?B7F&E%BvZ_G(OGv:H_C6HyR9Y6M;C/GyWxL2A+B=ApuWi-B1JyCPtsX#An=R1F4A&D*RwG;J0J_B%B+J7J2E5Bu-B7E=A$F;A-A2E%F:A=C=G;W2L;C;G7H-BT1A.G_D$B8E(C&Am0B5E!B-A2CxM-F(E_Kj#C+Bbk!C0IxB-A2E5BcLlzF+A$Efg4D*Ek+C8Gza+M#C1G4F,A6A.D5F+AzC9F6K(Eg8A5A-A.Aj)A)C?E/K+D%C6AwC/Am)D$I*Y4M_F,L+Y3M5BzE6E5AwB=C$F!gtO=AyFh4A1S:B3E?WwCXzB(J2ALp/D_N8D(A,D0O/CzDyBxA5B2DxB8BwE9D)HzE1J?T+J%C_G=Z,M&B6E_E+B&C+J3X6K_DzI=L#F&D-G*M=F;B2A/D*I=B3AHp/A#F-Cn:A!F_A(D:F_AwA&C_BwBu2A9A0A0A6Afe!B6C0Al=A:BvkyE!FxQwM/FzM_Ag3A,B&Al,F#M:Q,M$C.V#Cg?D9V=AyD7DyB3B%DwI5B4A-D;HyC;Z=M%C_GwU*Ji!A6E%B4b_N:B:E%G2D!B$F;Z.M1C_F0G_C_E+AdzBkPNn8D3A?K+C5A(D0L*CwN?s&H6B?Myt!H#B-A6E1H8B#R!I;H3Q0FzCH_AwC9B.P_HwD:F(C)BwA8BwD$Ad-B/DP;Aq1K.E=C:G9M:F?C/G=I/D6B=D1K8E,P+E5A/DyQ?D7R4Ih_AN3C=C%Bd9B$K,E)A-A8D%Cu0A7D)CxE6B3C7D=E?B+L;C4A+D;L6CzA#B!D9C&A$C%D3I.C*A!B$D?J+B7A,D!NxE4A)D3Cq-A6E/D6A5B,C&D2I#E)B%DzI,E!A9A1D)G_Be+BxAQyA.D9CcT,D%CQ5B*V-In=K*C8A=D?K+C)L=X_X!L*L;X5I.B7A7DQn$HxC4A0C2D3A!T:l?MwHpB_T/lepn;A:C*Ao:AsX7A1C0Ab-A2C6Af_A;B!A4E#D0Al9E!Z-v7X+L3A;B;D-B;T(m=N;GxA9B$E*Be2A-C%A,A/C4K/M$E-D5K:M6X.vxG!C5B/DzAR/P&HxG%M$J5E9T1m&C%A#B5EwAZ9A5CwJ?D+G0OqV8B=D8K5FyA4A_K6G:H9D!L8X/H8D&GwO/AoOe/D2A_GzOwAwD3N$D5A?CN(K9C?UyDX6BwKfE4C-VwD0H2Br&C!G%J!E,C;G%Ak/C;GK.K1EzhuF+C(A!A-C(C)A%H%PyH/C!H!PyGHS!EsAM$b;GGG*bvA;k&c*Ah7B/D0D9N8d#W,D%I.Z;M=D+I3V-K5B?D8W?K;CgPt-LzDY$AvQ)AwCPo*E)A7FyCxC1F-FzC;W2LLX4Bt#C1G=E,B:I7D4C+F5A,B0H9DyB8DxG!CVn6A+C(C=B_B9D=G;A0A2D*G&BtV!C2GxC8A#C1G=V#G2A-D(V8H#G4B7A1E-G5B+D5C)F:L7Au8Ad8L0WoT4AyCrW=E!L5C!AzA%A7N=FwE-J_Ag5H3Q#A?BxAa;M;ZlS5A*B/CujxC:Cr5S(Z9E%E2C9B!AwB4D?C6K)O?B6B!EwG:J;H%C(D_B:A,PxUP_A!B(A7C*D%H$GzD#Emd9B_B-M3J&L:Q0H&G3Aq2R&V/K8F_I1Q.I#D&D6I4BtwQ(H)C!G/Aog8A*C&A;B_A(B2CzE1AwMyCzB+I?LxC&E0K#I+D(ExK.B1A-A0C;B4A)B-ExG)DxAzAhSzA_B2ExBf7A/B?EwBr=BwF+L2Y1HyDwV1K*L1Y;FiN*B$En(A!A3D(D)A_A!FxF:C4D!C1C4D)D?M+L9C/C:B%B:L!X?L+FOelR?C:A)E2K%E&F7C/B%NyQ(H-DxJ3S.J(F;AzD3Dk*C_G)Al,B5E)Alh7A)a_ONb-AE*A9Cvah5AyK;E+B8ElUYu&F2M%c4O(F1M_D)Ct1A$D%CPgwC0A;A:D7C1A;BwF:D:B%B-DzB5A*AwC5D7Bs1C:H5Q=C2H9HyD;C1H8Pyd*U)P;O3d2Dqt=B/Bb3F-C#AzDyF1D)K.VxW:QxN7a-F)LpW_F#L5G2B1A3D=G9B.B=FxR2I5C%F1F0C*A_C4F1C5I2HwO:P(F:E1NxP0B$C3BwB2O0Q2B3C1B7B+F*E=C-D5xAytzW%d=F1F6L-Pmd$C:Djc!AyB=C9C3T,V2H1G2T.V6G9F=A4B:C7C,K7MxAqxI1JwAnrv0J;H2AWVzA=O1N_A3E)D5A-A4E2O#Gu2B+B1AwD8G3CuwA2B1O+G6K0V%A+A&AyB9N8Kv3BzC2A1M_YwP9L!AyB=G1Ca:A5CqwAHs-C,F6B%A/E$JxB8A+D5f:Q,N5a#T.O_O;c8s1OjxCxBT(C;D!M,J6F$L1Bs$O8d2C9A-E#A2B0E?BoLjzDwBr3C2Al&E9A6A.D9D2B.F/A8AyE(CwAZ/A,BMyC7A&I)R%V)R,D2B(A*C1AczH7P2AZ9B1E7P0H;BzFyR?H=B2F-Bv+Ak=And5A$Q?HiR9A1C8C_A-A2C;SyJ#FzM:SzJ9D&CtzA!D*C%F:Bl*A$FzC9I.B;A;DwF*AQwA8Cp7G&C1A(B8G%C)C8F9D$B(C7F(D&Cr1A$D(C:C8G9VyL/C/G6BtQi.OxHPd+ABRf6Y?L:C.G1Y2M-AyB2AR!A0BhuyAHq!Ckb2A)Ala8AS!I&LE6AgX0A$AfYakgX0A&ARqyAP$B4F?K0I1A(A1B)BYc/D)C3HzK.D_Cck&ExE_B5CxB!A*D,EzA9B=A7A7B7C7F=CYg,D&C3HxK.D#CYg6C3AxA#A:B.D0Al:B=D;D)CbhzAom=A;D&CvZ9D4E%I:EzBzA(A%CkTf_AfO1M%Z,D*F)N/K0Abem4AtZh&D;B.D0EcZ.ByE*D&C7BP5L!I!AyC!D1B.AyC4Af0B8D3Ae4A!C?C0CwA!B0J/G&Chi7AZj0C1B8A6F(F$Aj3D=BhT9A#G0B_A(E!GzByE5AwA4D;G0BT%A7BxE)L9F-Cq!G:N5K)E_CxG/D/B;Z=M%A#C=Z,M=A:B9C!BzB,B0G5C)B0D;G&C!D1B8A:B_D6B&BxAf9A&q_V.a)0A9R8I;B1F/R&Ib1AnW&G0O,Am/WztoVzA_B?E0C!A.D(HwC#AxEgn;P-E5A?D2Q,DeL0A4D3F:AzA3D0ARp3C+Ct#G4B*A?E&G3B.G/CwB8D,G.C;S4J/D#IwT5J*Y2M3F5L)Y9M4E-V1AMwK_E&B4F#J8E_P%f;awN3I;QyyA3YwB0DwAXr1BuZ6O.c,E&B;B3F&E%B7A9C!G;C$A2D,S2JpzB-S/J6C)F?ZwN3C,F4Q,O/D3EcZjjwB,A$J)C=B2C_G&Fce/P0OzAI(L9T)D3BLxA.M,J$A2BwAf.BwD%A:BO4A;F&Db2B2S4f0AO-K;HGv#P/U$G7G)Z8gxB-Adl3Z2T_D3G1D=B5E/Kta,A9C-D;A9D1HfUZr5E!Btb5C*H6E#B*Aoa.A,D.A/AxDwG(C6L%C2A:D3L$C/L$F,C,G$G*C4A+B&D1BzN_a$YxM6N6a&P7He4A$DzB&E8K(D2B3A/B_P6H?KyF_F*L.O?G2D!H3C-A6J1C6A&D7J4CN/C9H4H,B,B!H3H_L=p_Cn-L,p7E&BD_E2C7A*E!B,A,B2F;B1R=H?BxFyR1I%IyE;C;G+I;D;F:AzA#D=F,A;N-G3A(B6DxB%F?L9C$A/A?C?Aq3A,B2E_Bj#A0J,G/H2AR?B.HzA9Y6M;C?G-Y5M-F(AwA8D9F&A;B,D)M_J&C.F2H?A0A2D(G+B_D&Cr3A-D%C7M&F%B_E6M*F8DxB.OwdxR2I_L7X/H8DxZ7xA:P%HyD0J_ByB)E6K=D5B0E4J?D6B2C!F$C%Av9B:D5B0a%M-M0Y%N&GxF_K0Bt;CzG1N!G:C.G/DwAv7B3D:A*A,C8CzD=B6B9C2DxIyA9AxKwIxA0C7AyAQ4A=B%H0DxA_BwD%A_CupzC$Ct?H!DkV#A_C#D4B*A,A:L_F:ByF&BwC?B&B%B;B"]],false);
+
  window.streetParcels=(function decode(alphabet, data, isVector) {
   const codes = new Uint8Array(128)
   for (let i=0; i<alphabet.length; i++) codes[alphabet.charCodeAt(i)] = i
@@ -128,8 +199,23 @@
 
  window.activeBlocks=[]
  let all
+ function cityBlocks(){
+  if(target>=1&&target<=20)return asset('blocks')
+  const core=asset('foothills').then(ok=>{
+   if(ok)window.activeBlocks.splice(0,window.activeBlocks.length,...window.firstLots)
+   return ok
+  })
+  window.firstBlocks=core
+  return Promise.all([core,asset('neighborhoods','low')]).then(([first,more])=>{
+   if(!first||!more)return asset('blocks')
+   let i=0,j=0
+   window.tour_blocks=Array.from(window.parcelOrder,c=>c==='1'?window.firstLots[i++]:window.moreLots[j++])
+   window.firstLots=window.moreLots=window.parcelOrder=null
+   return true
+  })
+ }
  window.loadBlocks=()=>{
-  if(!all)all=asset('blocks').then(ok=>{
+  if(!all)all=cityBlocks().then(ok=>{
    if(!ok){all=null;return false}
    window.activeBlocks.splice(0,window.activeBlocks.length,...window.tour_blocks)
    window.fullBlocks=true
@@ -144,6 +230,7 @@
  window.startRegion=()=>{
   if(target===19){window.loadHills(target);window.loadFlags();return}
   if(!area)return
+  if(target===1||target===16)window.startBasin()
   window.nearBlocks??=asset('area-'+area[0]).then(ok=>{
    if(!ok)return window.loadBlocks()
    if(!window.fullBlocks)window.activeBlocks.splice(0,window.activeBlocks.length,...window.tour_local)
@@ -153,7 +240,11 @@
  }
  if(target===1)window.loadHills(1)
  if(area||target===19)document.getElementById('viewer-preload').addEventListener('load',window.startRegion,{once:true})
- else document.getElementById('viewer-preload').addEventListener('load',window.loadBlocks,{once:true})
+ else document.getElementById('viewer-preload').addEventListener('load',()=>{
+  window.startBasin()
+  window.loadBlocks()
+  if(!navigator.connection?.saveData)window.loadHills(1,'low')
+ },{once:true})
  if(!(target>=1&&target<=20)){
   window.loadCards().then(ok=>{
    if(!ok||/map-(dt|sp)/.test(location.hash))window.loadTourRoads()
@@ -461,7 +552,7 @@ button,a{touch-action:manipulation}
 <script>
 try {document.getElementById('gl').getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'})}catch{}
 </script>
-<script defer src="viewer.js?v=touch9"></script>
+<script defer src="viewer.js?v=quick10"></script>
 <!--
 
 The MIT License
