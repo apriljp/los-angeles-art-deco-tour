@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Los Angeles Art Deco Tour</title>
 <link rel="source" href="https://github.com/apriljp/los-angeles-art-deco-tour">
-<link id="viewer-preload" fetchpriority="high" rel="preload" as="script" href="viewer.js?v=speed8">
+<link id="viewer-preload" fetchpriority="high" rel="preload" as="script" href="viewer.js?v=touch9">
 <script>
 {
  const tasks=new Map()
@@ -378,6 +378,9 @@ body.wide:not(.clean) #film{left:341px}
 #view:not(.walk) #lower:not([hidden]) #hint{animation:fadeHint .55s ease-out 5s forwards}
 @keyframes fadeHint{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){#view:not(.walk) #lower:not([hidden]) #hint{animation:none}}
+button,a{touch-action:manipulation}
+#lower,#label3d,#legend{pointer-events:none}
+#lower button{pointer-events:auto}
 
 </style>
 <body>
@@ -458,7 +461,7 @@ body.wide:not(.clean) #film{left:341px}
 <script>
 try {document.getElementById('gl').getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'})}catch{}
 </script>
-<script defer src="viewer.js?v=speed8"></script>
+<script defer src="viewer.js?v=touch9"></script>
 <!--
 
 The MIT License
