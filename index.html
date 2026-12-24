@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Los Angeles Art Deco Tour</title>
+<link rel="source" href="https://github.com/apriljp/los-angeles-art-deco-tour">
+<link rel="canonical" href="https://apriljp.github.io/los-angeles-art-deco-tour/">
+<meta name="theme-color" content="#0b292d">
+<meta property="og:url" content="https://apriljp.github.io/los-angeles-art-deco-tour/">
+<meta property="og:image" content="https://apriljp.github.io/los-angeles-art-deco-tour/images-2.jpg?v=night5">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="The illuminated Hollywood Pantages Theatre at night in Los Angeles Art Deco Tour">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Los Angeles Art Deco Tour">
+<meta name="twitter:description" content="Explore 20 Los Angeles landmarks in 3D and watch a silent tour at night.">
+<meta name="twitter:image" content="https://apriljp.github.io/los-angeles-art-deco-tour/images-2.jpg?v=night5">
+<meta name="twitter:image:alt" content="The illuminated Hollywood Pantages Theatre at night in Los Angeles Art Deco Tour">
+<meta property="og:title" content="Los Angeles Art Deco Tour"><meta property="og:type" content="website"><meta property="og:description" content="Explore 20 landmarks in 3D or follow the neon from Hollywood to Boyle Heights on a seven-stop film tour."><meta name="description" content="Explore 20 Art Deco landmarks in Los Angeles on an interactive 3D map and watch a seven-stop dusk tour."><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ink:#102f32;--gold:#e7c685;--dark:#0b292d;--terra:#a44f32;--cream:#fbf8ee;--line:#dbd5c7;--shadow:0 3px 16px #11282f23,0 1px 3px #132e3825;--sans:"Avenir Next","Segoe UI",Arial,sans-serif;--serif:Baskerville,"Iowan Old Style",Georgia,serif}
+body{margin:0;background:var(--cream);color:var(--ink);font:14px var(--sans);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit;text-underline-offset:3px}button,input{color:inherit;font:inherit}button{appearance:none;background:none;border:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;transition:background .17s,color .17s}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c6943a;outline-offset:-3px}
+svg{width:19px;height:19px;flex-shrink:0}header{height:74px;flex:none;background:var(--dark);color:#fcf8eb;padding:0 27px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #c09e61;position:relative;z-index:4}
+#brand{display:flex;align-items:center;gap:12px}#brand svg{height:46px;width:42px;color:var(--gold)}#brand span{font:34px/1 var(--serif);letter-spacing:-1.2px}
+#brand strong{border-left:1px solid #688080;padding-left:17px;margin:2px 0 0 6px;color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:600}
+nav{display:flex;gap:19px;height:100%;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+nav button{height:100%;position:relative;color:#bfd0cd;padding:1px 9px 0}
+nav button.on,header button:hover{color:var(--gold)}
+nav button.on:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold)}
+#right{display:flex;align-items:center;gap:18px}#right button{font-size:13px}#info{width:34px;height:34px;border:1px solid #617575;border-radius:50%;font:italic 21px var(--serif)!important}
+main{flex:auto;display:flex;min-height:0;position:relative}
+#panel{width:clamp(316px,26vw,388px);flex:none;z-index:2;display:flex;flex-direction:column;background:var(--cream);box-shadow:2px 0 9px #07201c16}
+#detail,#directory{height:100%;display:flex;min-height:0;flex-direction:column}
+#scroll{overflow:auto;flex:1;scrollbar-width:thin}
+#mini{height:clamp(155px,24vh,245px);position:relative;width:100%;background:#e8e1d4;display:block;border-bottom:1px solid var(--line);overflow:hidden}
+#mini canvas{display:block;width:100%;height:100%}#mini span{position:absolute;right:12px;bottom:12px;display:flex;background:var(--cream);border-radius:4px;box-shadow:var(--shadow);padding:7px 10px;align-items:center;gap:6px;font-size:12px}
+#mini:hover span{background:white}#mini svg{width:15px;height:15px}
+#story{padding:clamp(18px,3vh,32px) 26px 20px}
+.eyebrow{font:700 10.5px var(--sans);letter-spacing:1.7px;text-transform:uppercase;color:#90542b}
+h1,h2,p{margin:0}h1{font:clamp(31px,2.6vw,43px)/1.01 var(--serif);letter-spacing:-1px;margin:12px 0}
+h2{font:32px/1.04 var(--serif);letter-spacing:-.7px}
+#streetline{display:flex;align-items:center;gap:6px;font:500 13px var(--sans);color:#53605f}
+#streetline a{text-decoration:none}#streetline a:hover{text-decoration:underline}#streetline svg{width:15px;height:15px}
+#copy{font:16.5px/1.43 var(--serif);margin:18px 0;color:#32484b}
+#reference{width:100%;display:block;position:relative;overflow:hidden;background:var(--dark);border-radius:4px;color:white}
+#reference img{display:block;width:100%;height:clamp(115px,17vh,195px);object-fit:cover;transition:transform .4s}
+#reference:hover img{transform:scale(1.045)}
+#reference span{position:absolute;display:flex;justify-content:space-between;align-items:center;font-size:12px;bottom:0;left:0;right:0;background:linear-gradient(transparent,#001c22da);padding:27px 13px 10px}
+.links{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;gap:3px;font-weight:600;font-size:12px;text-decoration:none;border-bottom:1px solid #b1b7a9;padding-bottom:2px}
+.links a:hover{color:var(--terra)}.links svg{width:15px;height:15px}
+#pager{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:14px 25px;flex:none}
+#pager button:not(#counter),#closeList,.round{width:39px;height:39px;border-radius:50%;border:1px solid #c9c7ba}
+#pager button:hover,#closeList:hover,.round:hover{background:#e8e3d5}
+#counter{font-size:12px;letter-spacing:1px}#counter svg{width:15px;height:15px}
+#directory{padding:22px 0 0}#directory>div:first-child{display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+#directory h2{font-size:29px}
+#find{margin:14px 19px;display:flex;align-items:center;background:#fffdf7;border:1px solid #ccc7b9;border-radius:5px;padding:0 10px}
+#find input{width:100%;padding:10px 8px;background:none;border:0;outline-offset:0;font-size:14px}
+#rows{overflow:auto;scrollbar-width:thin;border-top:1px solid var(--line);flex:1}
+.row{text-align:left;width:100%;padding:12px 18px;border-bottom:1px solid var(--line);gap:12px;justify-content:flex-start}
+.row img{width:57px;height:57px;object-fit:cover;border-radius:3px}
+.row span{font:600 14px/1.19 var(--sans);flex:1}
+.row small{display:block;color:#61726c;font-size:11.5px;font-weight:500;margin-top:6px}
+.row b{font-size:11px;color:var(--terra);letter-spacing:1px}
+.row:hover,.row.sel{background:#efe7d3}
+#view{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden;background:#b0ccd4;isolation:isolate}
+#gl,#flat{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#gl:active,#flat:active{cursor:grabbing}
+.float{background:rgba(252,250,241,.96);border-radius:6px;box-shadow:var(--shadow);font-size:13px;display:flex;padding:4px}
+.float button{min-height:35px;padding:0 13px;border-radius:4px;white-space:nowrap}
+.float button:hover,.tools button:hover{background:#e6e3d9}.float button.on,.tools button.on{background:var(--ink);color:var(--cream)}
+#light,#districts{position:absolute;top:21px;left:22px}
+#light svg{width:17px;height:17px}
+#tools{position:absolute;top:21px;right:21px;display:grid;gap:10px}.tools{box-shadow:var(--shadow);background:var(--cream);border-radius:6px;display:grid;overflow:hidden}
+.tools button{width:42px;height:42px}
+.tools button+button{border-top:1px solid #d9d5ca}
+#lower{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:12px}
+#views{padding:5px;background:#0b292df5;color:var(--cream);border:1px solid #dfc48a66;box-shadow:0 4px 17px #08212b39;border-radius:8px}
+#views button{height:38px;min-width:76px;font-size:13px}
+#views button:hover{background:#284849}#views button.on{background:var(--gold);color:var(--ink)}
+#stick{position:absolute;left:22px;bottom:95px;width:89px;height:89px;border:1px solid #fffa;background:radial-gradient(#15262799,#15262752);border-radius:100%;box-shadow:0 1px 6px #0004;touch-action:none;cursor:move;user-select:none}
+#stick span{width:31px;height:31px;background:#fffbe6d9;border-radius:50%;box-shadow:0 1px 6px #0005;pointer-events:none}
+#view.walk #gl{cursor:move}
+#view.walk #gl:active{cursor:grabbing}
+#views{max-width:calc(100vw - 12px)}
+#walk{border-left:1px solid #8ba09a6b}
+#spin{border-left:1px solid #8ba09a6b}
+#hint{color:white;text-shadow:0 1px 6px #081b27,0 1px 2px #0009;font-size:12px;font-weight:500;letter-spacing:.15px;white-space:nowrap}
+#legend{background:var(--cream);position:absolute;bottom:17px;right:20px;font-size:11px;padding:9px 13px;border-radius:5px;box-shadow:var(--shadow)}
+#label3d{position:absolute;bottom:8px;right:11px;font-size:10px;color:#fff;letter-spacing:.35px;text-shadow:0 1px 3px #152728,0 0 2px #000}
+dialog{color:var(--ink);border:0;border-radius:8px;max-width:min(91vw,580px);max-height:88dvh;background:var(--cream);box-shadow:var(--shadow);padding:35px}
+dialog::backdrop{background:#001a20ba;backdrop-filter:blur(5px)}
+dialog .round{position:absolute;right:12px;top:12px;background:var(--cream);width:33px;height:33px}
+dialog p{line-height:1.5;margin-top:14px}dialog h2{margin-right:24px}
+#photoBox{padding:0;max-width:min(94vw,1000px)}
+#photoBox img{display:block;max-width:100%;max-height:72dvh;min-width:min(75vw,550px);object-fit:contain;background:var(--dark)}
+#caption{padding:14px 20px;font-size:13px}
+#fallback{padding:15px;position:absolute;bottom:0;left:0;right:0;background:var(--cream)}#fallback img{width:100%;max-height:55vh;object-fit:contain}
+#pinlayer{position:absolute;inset:0;pointer-events:none}
+.pin{pointer-events:auto;position:absolute;display:flex;align-items:center;background:var(--dark);color:var(--cream);box-shadow:var(--shadow);border:1px solid #fff8d0;border-radius:4px;padding:6px 9px 6px 6px;white-space:nowrap;gap:6px;font-size:12px}
+.pin b{border-radius:50%;background:var(--gold);color:var(--ink);font-size:11px;display:grid;place-items:center;width:22px;height:22px}
+.pin.rest{background:#8c432c}.pin:hover{background:#f2d699;color:var(--dark);z-index:6}.pin:hover b{background:var(--dark);color:white}
+#stems{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#drawer{display:none}
+@media(max-width:1060px){#brand strong,#browse span{display:none}#views button{padding:0 9px;min-width:60px}#views{gap:0}#districts button{padding:0 9px}}
+@media(max-width:780px){
+ header{height:58px;padding:0 14px}#brand span{font-size:25px}#brand svg{width:28px;height:35px}#brand{gap:6px}#brand strong,#browse{display:none}
+ nav{position:static;transform:none;gap:1px;margin-left:auto;margin-right:9px}nav button{font-size:12px;padding:0 7px;gap:4px}nav svg{display:none}#info{width:28px;height:28px;font-size:18px!important}
+ main{flex-direction:column-reverse}#panel{width:100%;max-height:31%;height:auto;flex-shrink:0;display:block}#detail{position:relative}#mini,#copy{display:none}#story{padding:15px 104px 14px 16px}
+ #story h1{font-size:clamp(23px,6vw,30px);margin:5px 0 8px}#streetline{font-size:12px}#reference{position:absolute;width:76px;top:15px;right:14px}#reference img{height:79px}#reference span{font-size:0;padding:25px 5px 5px;justify-content:flex-end}
+ .links{margin:10px 0 0;gap:13px;justify-content:flex-start}.links a{font-size:11px}#pager{padding:6px 15px}#pager button:not(#counter){width:32px;height:32px}
+ #directory{position:absolute;inset:auto 0 0;height:min(69vh,500px);background:var(--cream);padding-top:12px;box-shadow:var(--shadow);border-radius:12px 12px 0 0}
+ #drawer{display:flex;padding:16px;width:100%}#drawer svg{width:17px}#drawer[hidden]{display:none}#tools{right:11px;top:12px}.tools button{width:35px;height:36px}#light,#districts{left:10px;top:12px}#light button,#districts button{font-size:12px;gap:4px;padding:0 9px;min-height:31px}
+ #lower{bottom:16px;gap:7px}#views button{min-width:auto;padding:0 10px;gap:5px;font-size:12px;height:35px}#views svg{width:16px}#hint{font-size:10.5px}#label3d{top:56px;left:15px;font-size:10px;right:auto;bottom:auto}
+ .pin{font-size:11px}#legend{font-size:10px;bottom:9px;right:10px}#districts button{padding:0 7px}#story .eyebrow{font-size:9px}#scroll{min-height:0}
+}
+@media(max-height:610px) and (max-width:780px){#story{padding:8px 10px}#reference,#streetline,.links,.eyebrow,#hint{display:none}#story h1{margin:0 0 2px;font-size:20px}#panel{max-height:37%}}
+@media(max-width:780px){
+ #views{width:max-content}#views button{padding:0 clamp(5px,2vw,9px)}
+ #views #walk svg{display:none}#views #spin svg{display:none}
+ #stick{bottom:82px;left:13px;width:76px;height:76px}
+}
+@media(max-width:345px){#views button{font-size:11px;padding:0 5px}}
+body.clean header,body.clean #panel,body.clean #view>*:not(canvas):not(#tools):not(#fallback),body.clean #tools>:not(:last-child){display:none!important}
+body.clean #tools{opacity:0;transition:opacity .23s}
+body.clean #tools:hover,body.clean #tools:focus-within,body.clean.showTools #tools{opacity:1}
+body.clean #tools .tools{background:#11292e77;color:white}
+body.clean #tools button:hover{background:#30565e}
+#film{position:absolute;top:21px;left:307px;box-shadow:var(--shadow);font-size:13px;min-height:43px;background:#102f32f5;color:#ffdda0;border:1px solid #dfc48a66;padding:4px 15px;border-radius:6px}
+#film:hover{background:#204947}
+body.clean #rain,body.film #motion{display:none}
+body.film #gl{cursor:pointer}
+body.film #tools{right:20px;top:17px}
+@media(max-width:780px){
+ #light button{padding:0 10px}
+ #light button svg{display:none}
+ #film{left:205px;min-height:39px;padding:0 10px;top:12px;font-size:12px}
+}
+@media(max-width:375px){#film{left:188px;font-size:0;gap:0}#light button{padding:0 7px}}
+@media(min-width:781px) and (max-width:835px){#film{left:287px}}
+
+#marquee{display:none}
+#sheet{border:1px solid #fff6;padding:7px 11px;border-radius:5px;font-size:12px}
+#sheet:hover{background:#ffffff1a}
+#rows .more{padding:20px 22px 12px;background:#e9e5d7}
+.more b{font:25px var(--serif)}
+.more p{font-size:12px;margin:6px 0}
+#rows a{display:block;padding:12px 20px;border-bottom:1px solid var(--line);text-decoration:none}
+#rows a:hover{background:#efe7d3}
+#rows a small{display:block;margin-top:5px;color:#4e6564}
+@media(min-width:781px){
+ body.wide header{position:absolute;inset:0 0 auto;border:none;background:linear-gradient(#071423cc,transparent);text-shadow:0 1px 8px #000}
+ body.wide header button{color:white;text-shadow:0 1px 6px #0009}
+ body.wide #info{border-color:#fff7}
+ body.wide #panel{display:none}
+ body.wide:not(.clean) #tools{top:86px}
+ body.wide:not(.clean) #light{top:86px;left:26px}
+ body.wide:not(.clean) #film{top:86px;left:295px}
+ body.wide #label3d{display:none}
+ body.wide #lower{left:auto;right:26px;transform:none;align-items:flex-end;bottom:29px}
+ body.wide #light,body.wide .tools,body.wide #views,body.wide #film{color:#fffbef;backdrop-filter:blur(16px);background:#06151fbd;border:1px solid #fff3;box-shadow:0 4px 18px #0002;border-radius:8px}
+ body.wide #light button.on,body.wide .tools button.on{background:#edd099;color:#201d18}
+ body.wide #light button:hover,body.wide .tools button:hover,body.wide #film:hover{background:#466067;color:white}
+ body.wide .tools button+button{border-color:#fff2}
+ body.wide #marquee{display:flex;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#030d18cf);padding:100px 0 27px 27px;color:white;pointer-events:none;align-items:end;gap:14px}
+ #marquee button{pointer-events:auto;color:#fffcf2;border-radius:50%;border:1px solid #fff8;width:35px;height:35px;flex:none}
+ #marquee button:hover{background:#fffcf2;color:#192624}
+ #marquee div{max-width:calc(100vw - 704px);text-shadow:0 1px 8px #000a}
+ #marquee small{font-size:10px;color:#f6d393;letter-spacing:2.1px;font-weight:700;text-transform:uppercase}
+ #marquee strong{display:block;font:clamp(25px,2.7vw,48px)/1.02 var(--serif);letter-spacing:-1px;margin-top:7px}
+ .walk #marquee{display:none!important}
+ body.wide #stick{bottom:34px}
+}
+@media(max-width:1100px){#sheet{display:none}body.wide #marquee div{max-width:calc(100vw - 560px)}}
+@media(max-width:780px){#light button{padding:0 8px}#film{left:201px}}
+@media(max-width:375px){#film{left:188px}#light button{padding:0 6px}}
+@media(max-width:1060px) and (min-width:781px){#light button{padding:0 9px}#film{left:263px}#views button{padding:0 6px;min-width:55px}}
+#light{gap:1px}
+#light button{padding:0 10px}
+#light button svg{width:15px}
+#film{left:337px}
+body.wide:not(.clean) #film{left:341px}
+@media(max-width:1150px){#light button svg{display:none}#film{left:283px}body.wide:not(.clean) #film{left:292px}}
+@media(max-width:1060px){#views button{min-width:auto;padding:0 7px}#views button svg{display:none}}
+@media(max-width:780px){#light button{padding:0 7px}#film{left:229px}#views button{padding:0 7px}}
+@media(max-width:430px){#views button{font-size:11.5px;padding:0 6px}#views{gap:0;padding:3px}}
+@media(max-width:375px){#film{left:216px}#light button{padding:0 6px}#views button{font-size:10.5px;padding:0 4px}}
+#loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:15;max-width:90vw;box-shadow:var(--shadow);border:1px solid var(--gold);padding:17px 23px;pointer-events:none;color:var(--cream);background:var(--dark);font:16px var(--sans);text-align:center;border-radius:5px}
+#watch{color:var(--gold)}#watch svg{display:block}
+#tour{width:min(96vw,1160px,136dvh);max-width:96vw;max-height:95dvh;padding:0;color:var(--cream);background:#0b2529;border:1px solid #997c48;box-shadow:0 15px 80px #0007}
+#tour::backdrop{background:#051619db;backdrop-filter:blur(7px)}
+#tour .filmhead,#tour footer{display:flex;align-items:center;padding:12px 18px;justify-content:space-between;gap:14px}
+#tour h2{font:clamp(23px,3.2vw,30px)/1.12 var(--serif);margin:0}
+#tour .dismiss{width:32px;height:32px;border-radius:50%;font:25px/1 Arial;color:var(--gold);border:1px solid #97a09a}
+#movie{width:100%;aspect-ratio:2/1;display:block;background:#061719;object-fit:contain}
+#tour .chapters{display:flex;flex-wrap:wrap;gap:2px;padding:10px 10px 0}
+#tour .chapters button{flex:auto;padding:9px 8px;color:#d7e4e3;white-space:nowrap;justify-content:center;font-size:13px;border-bottom:2px solid transparent}
+#tour .chapters button:hover,#tour .chapters button.watching{color:var(--gold);border-color:var(--gold);background:#ffffff0c}
+#tour footer{font-size:12px;color:#adc8c8;padding:14px 18px 17px}
+#visit{display:block;background:var(--gold);color:#102f32;padding:10px 15px;font-weight:600;border-radius:3px}
+@media(max-width:1280px){#brand strong{display:none}nav{gap:6px}}
+@media(max-width:940px){#watch span{display:none}#watch svg{width:22px;height:22px}nav{gap:1px}}
+@media(max-width:560px){#tour footer{flex-direction:column-reverse;gap:10px;padding:7px 10px 13px}#tour .filmhead{padding:9px 11px}#tour .chapters button{padding:7px 6px}#visit{width:100%}}
+@media(max-width:450px){#brand svg{display:none}header{padding:0 9px}#brand span{font-size:21px}nav button{padding:0 5px}nav{margin-right:4px}}
+@media(max-width:347px){#brand span{font-size:18px}header{padding:0 4px}nav button{padding:0 4px;font-size:11px}}
+#brand{gap:11px;flex-shrink:0;text-align:left}
+#brand span{font:30px/1 var(--serif);white-space:nowrap;letter-spacing:-.8px}
+#brand span b{display:block;font:600 10px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.33em;color:var(--gold);padding:0 0 2px 2px}
+@media (max-width:1060px){#brand{gap:7px}#brand span{font-size:25px}#brand svg{width:32px}#brand span b{font-size:9px}}
+@media (min-width:781px) and (max-width:940px){header{padding:0 18px}nav button{padding:1px 6px 0}#right{gap:10px}}
+@media (max-width:780px){#brand span{font-size:22px}#brand span b{font-size:8.5px;letter-spacing:.26em}#brand svg{width:28px}}
+@media (max-width:415px){#brand span{font-size:20px}nav button{padding:0 4px;font-size:11.5px}}
+@media (max-width:360px){header{padding:0 4px}#brand span{font-size:18px}#brand span b{font-size:8px;letter-spacing:.21em}nav button{padding:0 3px;font-size:11px}#info{width:24px;height:24px}#watch svg{width:18px;height:18px}}
+#views button,#light button{transition:none}
+#hint{pointer-events:none;padding:4px 9px;background:#0b1b2591;border-radius:5px}
+#view:not(.walk) #lower:not([hidden]) #hint{animation:fadeHint .55s ease-out 5s forwards}
+@keyframes fadeHint{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#view:not(.walk) #lower:not([hidden]) #hint{animation:none}}
+
+</style>
+<body>
+<header>
+<button id="brand" aria-label="Los Angeles Art Deco Tour · Open city map"><svg viewBox="0 0 42 46" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M2 42h38M5 39V24l5-2v17m0-17v-7l5-2v26m0-26V8l6-5 6 5v31m0-26 5 2v24m0-17 5 2v15M18 39V11l3-3 3 3v28M21 14v25"/></svg><span><b>Los Angeles</b> Art Deco Tour</span></button>
+<nav><button id="maptab" data-ico="map">City map</button><button id="modeltab" data-ico="cube">Explore 3D</button><button id="watch" aria-label="Watch tour" title="Watch the seven-stop film" data-ico="play"><span>Watch tour</span></button></nav>
+<div id="right"><button id="sheet" hidden>Details</button><button id="browse" data-ico="grid"><span>All 20 landmarks</span></button><button id="info" aria-label="About this tour">i</button></div>
+</header>
+<main>
+<aside id="panel">
+<section id="detail">
+<div id="scroll">
+<button id="mini" aria-label="Expand map"><canvas id="inset"></canvas><span data-ico="expand">City map</span></button>
+<div id="story">
+<div id="meta" class="eyebrow"></div><h1 id="name"></h1>
+<div id="streetline" data-ico="pin"><a target="_blank" id="route" title="Get directions" rel="noopener"><span id="address"></span></a></div>
+<p id="copy"></p>
+<button id="reference" aria-label="Enlarge dusk rendering"><img id="photo" alt=""><span>Dusk view<i data-ico="expand"></i></span></button>
+<div class="links"><a id="earth" target="_blank" rel="noopener">Google Earth<i data-ico="out"></i></a><a id="pano" target="_blank" rel="noopener">Street View<i data-ico="out"></i></a><a id="history" target="_blank" rel="noopener">History<i data-ico="out"></i></a></div>
+</div></div>
+<div id="pager"><button id="prev" data-ico="prev" aria-label="Previous building"></button><button aria-label="Browse buildings" id="counter" data-ico="grid"><span id="count"></span></button><button id="next" data-ico="next" aria-label="Next building"></button></div>
+</section>
+<section id="directory" hidden>
+<div><h2>Buildings</h2><button id="closeList" data-ico="close" aria-label="Close list"></button></div>
+<label id="find" data-ico="search"><input id="query" placeholder="Search by name or area" type="search" aria-label="Search buildings"></label>
+<div id="rows"></div></section>
+<button id="drawer" data-ico="grid" hidden>Browse 20 landmarks</button>
+</aside>
+<section id="view">
+<canvas id="gl" tabindex="0" aria-label="Interactive 3D exterior. Drag to orbit, scroll to zoom, double-click to inspect."></canvas>
+<canvas id="flat" hidden aria-label="Los Angeles building map"></canvas>
+<div id="fallback" hidden></div>
+<svg id="stems" hidden></svg><div id="pinlayer" hidden></div>
+<div class="float" id="light"><button class="on" id="day" data-ico="sun">Day</button><button id="sunset" data-ico="sunset">Sunset</button><button id="night" data-ico="moon">Dusk</button><button id="late">Night</button></div>
+<button id="film" title="Play a short film of this landmark" data-ico="play">Film</button>
+<div class="float" id="districts" hidden><button data-map="city">Central LA</button><button data-map="dt">Downtown</button><button data-map="sp">San Pedro</button></div>
+<div id="tools">
+<div class="tools"><button data-ico="expand" id="full" title="Full screen"></button><button id="urban" data-ico="city" title="Show or hide surroundings"></button></div>
+<div class="tools"><button data-ico="plus" id="plus" title="Zoom in"></button><button data-ico="minus" id="minus" title="Zoom out"></button><button id="reset" data-ico="reset" title="Reset view"></button></div>
+<div class="tools" id="lensTools"><button data-ico="rain" id="rain" title="Toggle wet pavement"></button><button data-ico="camera" id="clean" title="Hide controls for a clear view (C)"></button><button id="motion" data-ico="pause" title="Pause traffic"></button></div>
+</div>
+<button id="stick" aria-label="Drag to walk" hidden><span></span></button>
+<div id="marquee"><button id="backOne" aria-label="Previous landmark" data-ico="prev"></button><div><small id="overline"></small><strong id="mastName"></strong></div><button id="aheadOne" aria-label="Next landmark" data-ico="next"></button></div>
+<div id="lower">
+<div id="hint">Drag to orbit · Scroll to zoom · Double-click a detail</div>
+<div class="float" id="views"><button data-pose="overview">Overview</button><button data-pose="street">Street</button><button data-pose="detail">Detail</button><button data-pose="roof">Roof</button><button id="portal" data-pose="portal" hidden>Entrance</button><button id="walk" title="Walk at street level" data-ico="walk">Walk</button><button id="spin" data-ico="spin">360°</button></div>
+</div>
+<div id="legend" hidden>Gold numbers mark landmarks and restoration sites</div>
+<div id="label3d">Interpretive 3D model</div>
+</section>
+</main>
+<div role="status" id="loading" hidden></div>
+<dialog id="tour" aria-labelledby="movie-title">
+<div class="filmhead"><h2 id="movie-title">Los Angeles at Night</h2><button class="dismiss" aria-label="Close tour">×</button></div>
+<video playsinline muted controls preload="none" id="movie" src="tour.mp4?v=night5" poster="images-2.jpg?v=night5" aria-label="Seven-stop silent architectural tour"></video>
+<div class="chapters">
+<button data-place="2" data-start="0">Pantages</button>
+<button data-place="12" data-start="9.584">Eastern Columbia</button>
+<button data-place="3" data-start="20.918">El Rey</button>
+<button data-place="19" data-start="29.334">Hollywood Bowl</button>
+<button data-place="1" data-start="37.834">Griffith</button>
+<button data-place="4" data-start="46.167">Wiltern</button>
+<button data-place="18" data-start="54.501">Sears</button>
+</div>
+<footer><span>Unreal Engine &nbsp;·&nbsp; 7 landmarks &nbsp;·&nbsp; 1 min 04 sec</span><button id="visit">Explore in 3D</button></footer>
+</dialog>
+<dialog id="photoBox"><button class="round" data-ico="close" aria-label="Close"></button><img id="photoBig" alt=""><div id="caption"></div></dialog>
+<dialog id="about"><button class="round" data-ico="close" aria-label="Close"></button><h2>Los Angeles Art Deco Tour</h2>
+<p>Explore 15 landmarks and five sites from the restoration series. Choose a map pin or browse the building list. The green and rust markers distinguish the two groups. The directory also lists nine additional sites with online references. On a wide screen, choose Details for the location, history and architectural rendering, or Wide view to fill the window.</p>
+<p>Drag to orbit. Pinch or scroll to zoom. Double-click or double-tap any visible surface to inspect it. Right-drag or use two fingers to pan. On a keyboard, use W, A, S and D to move, E to rise and Q to descend. Press 0 to reset. Use the skyline button to isolate the building, and the arrows to visit the next site.</p>
+<p>Choose Watch tour for the seven-stop Unreal movie. Choose Film for four tracking shots in your current light. Click the picture or press Escape to return.</p>
+<p>Choose Walk for an eye-level view. Drag to look around. Move with W, A, S, D or the round joystick. The arrow keys turn your head. Scroll to zoom. Choose any other view or press Escape to finish walking. C hides or restores the interface. The pause button stops traffic and pedestrians. Eastern Columbia has an Entrance view and a walkable vestibule. Day, Sunset, Dusk and Night change the lighting. The droplet switches between wet and dry pavement.</p>
+<p>Window interiors use illustrative photographs from Poly Haven. Vehicles, landscaping, room layouts, materials, signs and lighting patterns are artistic interpretations.</p>
+<p>Choose Google Earth for real aerial imagery and Street View for photographs at sidewalk level. Both open online. The sky and illumination are artistic choices. The aerial ground and projected ridgelines provide geographic context.</p><p>These are original 3D studies based on photographs and public building outlines. They depict a mix of historic and restored appearances. Heights, ornament, signs, side and rear walls, roofs and landscaping are approximate. The reference photos are dated independently. Street View opens nearby imagery where available.</p>
+<p>Surrounding blocks use <a href="https://www.arcgis.com/home/item.html?id=e6a1e375e12a4fe6849d896a26ec028a" target="_blank">2020 County of Los Angeles outlines</a> from LARIAC, Pictometry and EagleView. Streets, parks and water come from <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html" target="_blank">Census TIGER/Line 2025</a>. The scene uses <a href="https://threejs.org/" target="_blank">Three.js</a> with surface textures from Poly Haven’s <a href="https://polyhaven.com/a/beige_wall_002" target="_blank">plaster</a>, <a href="https://polyhaven.com/a/concrete_wall_005" target="_blank">concrete</a> and <a href="https://polyhaven.com/a/asphalt_01" target="_blank">asphalt</a> collections. Lighting uses <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank">Kloofendal</a> and <a href="https://polyhaven.com/a/qwantani_dusk_2_puresky" target="_blank">Qwantani Dusk 2</a> and <a href="https://polyhaven.com/a/qwantani_sunset_puresky" target="_blank">Qwantani Sunset</a>. Night uses <a href="https://polyhaven.com/a/qwantani_moonrise_puresky" target="_blank">Qwantani Moonrise</a>. The Hollywood Bowl photograph by Matthew Field is resized under <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank">CC BY-SA 2.5</a>.</p><p>Map services and data available from U.S. Geological Survey, National Geospatial Program. The surrounding ground uses <a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer" target="_blank">USGS aerial imagery</a>. The hills use <a target="_blank" href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> with USGS elevation data. Dates vary. To keep the landmark visible, nearby buildings move out of the sightline as you orbit.</p>
+</dialog>
+<script>const hdri=[],finishImages={"asphalt_01_diff":"scenes-texture-asphalt_01_diff.jpg","asphalt_01_nor_gl":"scenes-texture-asphalt_01_nor_gl.jpg","asphalt_01_rough":"scenes-texture-asphalt_01_rough.jpg","beige_wall_002_diff":"scenes-texture-beige_wall_002_diff.jpg","beige_wall_002_nor_gl":"scenes-texture-beige_wall_002_nor_gl.jpg","beige_wall_002_rough":"scenes-texture-beige_wall_002_rough.jpg","concrete_wall_005_diff":"scenes-texture-concrete_wall_005_diff.jpg","concrete_wall_005_nor_gl":"scenes-texture-concrete_wall_005_nor_gl.jpg","concrete_wall_005_rough":"scenes-texture-concrete_wall_005_rough.jpg"},aerialImages={"1":"scenes-aerial-1.jpg","2":"scenes-aerial-2.jpg","3":"scenes-aerial-3.jpg","4":"scenes-aerial-4.jpg","5":"scenes-aerial-5.jpg","6":"scenes-aerial-6.jpg","7":"scenes-aerial-7.jpg","8":"scenes-aerial-8.jpg","9":"scenes-aerial-9.jpg","10":"scenes-aerial-10.jpg","11":"scenes-aerial-11.jpg","12":"scenes-aerial-12.jpg","13":"scenes-aerial-13.jpg","14":"scenes-aerial-14.jpg","15":"scenes-aerial-15.jpg","16":"scenes-aerial-16.jpg","17":"scenes-aerial-17.jpg","18":"scenes-aerial-18.jpg","20":"scenes-aerial-20.jpg"},nearPhotos={"1":"scenes-near-1.jpg","2":"scenes-near-2.jpg","3":"scenes-near-3.jpg","4":"scenes-near-4.jpg","5":"scenes-near-5.jpg","6":"scenes-near-6.jpg","7":"scenes-near-7.jpg","8":"scenes-near-8.jpg","9":"scenes-near-9.jpg","10":"scenes-near-10.jpg","11":"scenes-near-11.jpg","12":"scenes-near-12.jpg","13":"scenes-near-13.jpg","14":"scenes-near-14.jpg","15":"scenes-near-15.jpg","16":"scenes-near-16.jpg","17":"scenes-near-17.jpg","18":"scenes-near-18.jpg","20":"scenes-near-20.jpg"};</script>
+<script defer src="blocks.js"></script><script defer src="vector.js"></script><script defer src="viewer.js?v=night5"></script>
+<!--
+
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Copyright @ 2004 by MAGENTA Ltd. All Rights Reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the fonts accompanying this license ("Fonts") and associated documentation files (the "Font Software"), to reproduce and distribute the Font Software, including without limitation the rights to use, copy, merge, publish, distribute, and/or sell copies of the Font Software, and to permit persons to whom the Font Software is furnished to do so, subject to the following conditions:
+
+The above copyright and this permission notice shall be included in all copies of one or more of the Font Software typefaces.
+
+The Font Software may be modified, altered, or added to, and in particular the designs of glyphs or characters in the Fonts may be modified and additional glyphs or characters may be added to the Fonts, only if the fonts are renamed to names not containing the word "MgOpen", or if the modifications are accepted for inclusion in the Font Software itself by the each appointed Administrator.
+
+This License becomes null and void to the extent applicable to Fonts or Font Software that has been modified and is distributed under the "MgOpen" name.
+
+The Font Software may be sold as part of a larger software package but no copy of one or more of the Font Software typefaces may be sold by itself.
+
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL MAGENTA OR PERSONS OR BODIES IN CHARGE OF ADMINISTRATION AND MAINTENANCE OF THE FONT SOFTWARE BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+-->
+</body></html>
